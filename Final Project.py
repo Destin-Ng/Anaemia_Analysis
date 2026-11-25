@@ -11,3 +11,11 @@ X = df[[
     "PREVALENCE OF ANEMIA IN PREGANT WOMEN",
     "PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"
 ]]
+
+# Descriptive statistics
+print("Descriptive Statistics")
+print(df[[Y.name] + list(X.columns)].describe())
+
+# Correlation
+print("\nCorrelation")
+print(df[[Y.name] + list(X.columns)].corr())
