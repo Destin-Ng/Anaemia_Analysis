@@ -1,4 +1,5 @@
 import pandas as pd
+from scipy import stats
 import statsmodels.api as sm
 import matplotlib.pyplot as plt
 from statsmodels.stats.outliers_influence import variance_inflation_factor
@@ -58,4 +59,11 @@ plt.scatter(model.fittedvalues, model.resid)
 plt.xlabel("Predicted Values")
 plt.ylabel("Residuals")
 plt.title("Residual Plot")
+plt.show()
+
+# Q-Q Plot (Normality of Residuals)
+plt.figure(figsize=(6, 4))
+stats.probplot(model.resid, dist="norm", plot=plt)
+plt.title("Normal Q-Q Plot of Residuals")
+plt.tight_layout()
 plt.show()
