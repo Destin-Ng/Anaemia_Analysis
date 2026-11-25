@@ -1,4 +1,5 @@
 import pandas as pd
+import statsmodels.api as sm
 
 # Load dataset
 DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\MATH 350\Final Project\Anaemia_Analysis\Anaemia Estimates\Cleaned Anemia Dataset.xlsx"
@@ -19,3 +20,10 @@ print(df[[Y.name] + list(X.columns)].describe())
 # Correlation
 print("\nCorrelation")
 print(df[[Y.name] + list(X.columns)].corr())
+
+# Multiple Linear Regression
+X = sm.add_constant(X)
+model = sm.OLS(Y, X).fit()
+
+print("\nRegression Results")
+print(model.summary())
