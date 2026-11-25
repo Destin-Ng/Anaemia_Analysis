@@ -1,5 +1,6 @@
 import pandas as pd
 import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 # Load dataset
 DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\MATH 350\Final Project\Anaemia_Analysis\Anaemia Estimates\Cleaned Anemia Dataset.xlsx"
@@ -45,3 +46,8 @@ print("Overall F-test p-value:", model.f_pvalue)
 for variable in model.params.index:
     if variable != "const":
         print(variable, "p-value:", model.pvalues[variable])
+
+# VIF
+print("\nVIF")
+for i in range(1, X.shape[1]):
+    print(X.columns[i], variance_inflation_factor(X.values, i))
