@@ -1,5 +1,6 @@
 import pandas as pd
 import statsmodels.api as sm
+import matplotlib.pyplot as plt
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 # Load dataset
@@ -51,3 +52,10 @@ for variable in model.params.index:
 print("\nVIF")
 for i in range(1, X.shape[1]):
     print(X.columns[i], variance_inflation_factor(X.values, i))
+    
+# Residual Plot
+plt.scatter(model.fittedvalues, model.resid)
+plt.xlabel("Predicted Values")
+plt.ylabel("Residuals")
+plt.title("Residual Plot")
+plt.show()
