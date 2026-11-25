@@ -1,7 +1,8 @@
+import numpy as np
 import pandas as pd
-from scipy import stats
 import statsmodels.api as sm
 import matplotlib.pyplot as plt
+from scipy import stats
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 # Load dataset
@@ -65,5 +66,17 @@ plt.show()
 plt.figure(figsize=(6, 4))
 stats.probplot(model.resid, dist="norm", plot=plt)
 plt.title("Normal Q-Q Plot of Residuals")
+plt.tight_layout()
+plt.show()
+
+# Scale-Location Plot (Variance across Fitted Values)
+standardized_resid = model.get_influence().resid_studentized_internal
+sqrt_abs_resid = np.sqrt(np.abs(standardized_resid))
+
+plt.figure(figsize=(6, 4))
+plt.scatter(model.fittedvalues, sqrt_abs_resid, alpha=0.7)
+plt.xlabel("Predicted Values")
+plt.ylabel("√|Standardized Residuals|")
+plt.title("Scale-Location Plot")
 plt.tight_layout()
 plt.show()
