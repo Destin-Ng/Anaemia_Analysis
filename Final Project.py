@@ -1,7 +1,13 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Sat Nov 14 22:59:58 2026
+import pandas as pd
 
-@author: 小龍包
-"""
+# Load dataset
+DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\MATH 350\Final Project\Anaemia_Analysis\Anaemia Estimates\Cleaned Anemia Dataset.xlsx"
 
+df = pd.read_excel(DATA_FILE, sheet_name="Cleaned data")
+
+# Select the variables
+Y = df["PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS"]
+X = df[[
+    "PREVALENCE OF ANEMIA IN PREGANT WOMEN",
+    "PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"
+]]
