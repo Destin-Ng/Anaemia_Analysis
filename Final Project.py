@@ -27,3 +27,21 @@ model = sm.OLS(Y, X).fit()
 
 print("\nRegression Results")
 print(model.summary())
+
+# ANOVA
+print("\nANOVA")
+print(sm.stats.anova_lm(
+    sm.OLS.from_formula(
+        "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') + Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')",
+        data=df
+    ).fit(),
+    typ=2
+))
+
+# Hypothesis Tests
+print("\nHypothesis Tests")
+print("Overall F-test p-value:", model.f_pvalue)
+
+for variable in model.params.index:
+    if variable != "const":
+        print(variable, "p-value:", model.pvalues[variable])
