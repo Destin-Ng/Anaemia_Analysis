@@ -1,0 +1,39 @@
+                                               OLS Regression Results                                               
+====================================================================================================================
+Dep. Variable:     Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS')   R-squared:                       0.999
+Model:                                                                  OLS   Adj. R-squared:                  0.999
+Method:                                                       Least Squares   F-statistic:                     6578.
+Date:                                                      Thu, 26 Nov 2026   Prob (F-statistic):          1.20e-147
+Time:                                                              14:38:23   Log-Likelihood:                -116.30
+No. Observations:                                                       120   AIC:                             260.6
+Df Residuals:                                                           106   BIC:                             299.6
+Df Model:                                                                13                                         
+Covariance Type:                                                  nonrobust                                         
+==========================================================================================================================
+                                                             coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------------
+Intercept                                                -28.6993      3.108     -9.234      0.000     -34.861     -22.537
+C(COUNTRY)[T.Greece]                                      -3.1006      0.529     -5.860      0.000      -4.150      -2.052
+C(COUNTRY)[T.Kuwait]                                      -9.2776      0.607    -15.290      0.000     -10.481      -8.075
+C(COUNTRY)[T.Mali]                                       -35.7077      6.057     -5.895      0.000     -47.716     -23.699
+C(COUNTRY)[T.Micronesia]                                 -19.0974      3.163     -6.037      0.000     -25.369     -12.826
+C(COUNTRY)[T.Palau]                                      -20.5579      2.644     -7.774      0.000     -25.800     -15.315
+C(COUNTRY)[T.Saint Kitts and Nevis]                        5.4878      0.330     16.652      0.000       4.834       6.141
+C(COUNTRY)[T.Slovenia]                                    -9.1817      0.557    -16.498      0.000     -10.285      -8.078
+C(COUNTRY)[T.Sudan]                                      -12.0034      2.767     -4.338      0.000     -17.490      -6.517
+C(COUNTRY)[T.Suriname]                                    -2.9261      0.874     -3.347      0.001      -4.660      -1.193
+C(COUNTRY)[T.Uruguay]                                     -6.7436      1.666     -4.048      0.000     -10.046      -3.441
+C(COUNTRY)[T.Uzbekistan]                                 -31.9179      2.965    -10.765      0.000     -37.796     -26.039
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN')                 2.2975      0.233      9.851      0.000       1.835       2.760
+Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')     0.1585      0.123      1.288      0.201      -0.085       0.403
+==============================================================================
+Omnibus:                        0.517   Durbin-Watson:                   0.664
+Prob(Omnibus):                  0.772   Jarque-Bera (JB):                0.188
+Skew:                          -0.036   Prob(JB):                        0.910
+Kurtosis:                       3.180   Cond. No.                     6.08e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 6.08e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.

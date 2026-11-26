@@ -174,3 +174,40 @@ plt.tight_layout()
 
 plt.savefig("country_comparison.png")
 plt.show()
+
+# Regression Including Country
+
+print("REGRESSION WITH COUNTRY")
+
+formula_basic = (
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') + "
+    "Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')"
+)
+
+formula_country = (
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') + "
+    "Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE') + "
+    "C(COUNTRY)"
+)
+
+basic_model = sm.OLS.from_formula(formula_basic, data=df).fit()
+
+country_model = sm.OLS.from_formula(formula_country, data=df).fit()
+
+print(country_model.summary())
+
+print("\nComparison: Basic Model vs Country Model")
+
+country_comparison = sm.stats.anova_lm(
+    basic_model,
+    country_model
+)
+
+print(country_comparison)
+
+country_comparison.to_csv("country_model_comparison.csv")
+
+with open("country_regression_results.txt", "w") as file:
+    file.write(country_model.summary().as_text())
