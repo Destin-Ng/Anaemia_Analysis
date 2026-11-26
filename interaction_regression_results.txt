@@ -1,0 +1,50 @@
+                                               OLS Regression Results                                               
+====================================================================================================================
+Dep. Variable:     Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS')   R-squared:                       1.000
+Model:                                                                  OLS   Adj. R-squared:                  0.999
+Method:                                                       Least Squares   F-statistic:                     9432.
+Date:                                                      Thu, 26 Nov 2026   Prob (F-statistic):          9.57e-150
+Time:                                                              14:51:59   Log-Likelihood:                -51.363
+No. Observations:                                                       120   AIC:                             152.7
+Df Residuals:                                                            95   BIC:                             222.4
+Df Model:                                                                24                                         
+Covariance Type:                                                  nonrobust                                         
+==================================================================================================================================================
+                                                                                     coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                        -88.0835     25.635     -3.436      0.001    -138.975     -37.192
+C(COUNTRY)[T.Greece]                                                              51.9278     25.913      2.004      0.048       0.484     103.372
+C(COUNTRY)[T.Kuwait]                                                              49.1181     26.321      1.866      0.065      -3.135     101.372
+C(COUNTRY)[T.Mali]                                                                26.5632     50.363      0.527      0.599     -73.419     126.546
+C(COUNTRY)[T.Micronesia]                                                         199.1041     80.661      2.468      0.015      38.972     359.236
+C(COUNTRY)[T.Palau]                                                               61.3773     38.652      1.588      0.116     -15.357     138.111
+C(COUNTRY)[T.Saint Kitts and Nevis]                                               72.1347     25.872      2.788      0.006      20.773     123.497
+C(COUNTRY)[T.Slovenia]                                                            21.5361     29.459      0.731      0.467     -36.948      80.020
+C(COUNTRY)[T.Sudan]                                                              113.1500     27.466      4.120      0.000      58.623     167.677
+C(COUNTRY)[T.Suriname]                                                            49.1217     28.339      1.733      0.086      -7.139     105.382
+C(COUNTRY)[T.Uruguay]                                                             32.8669     28.108      1.169      0.245     -22.935      88.669
+C(COUNTRY)[T.Uzbekistan]                                                         -64.3491     26.873     -2.395      0.019    -117.700     -10.999
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN')                                         6.1570      1.356      4.540      0.000       3.465       8.849
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Greece]                   -3.0094      1.342     -2.242      0.027      -5.674      -0.344
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Kuwait]                   -2.9545      1.350     -2.188      0.031      -5.635      -0.274
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Mali]                     -3.0222      1.529     -1.977      0.051      -6.057       0.013
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Micronesia]               -7.7432      2.600     -2.979      0.004     -12.904      -2.582
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Palau]                    -3.7922      1.596     -2.376      0.019      -6.960      -0.624
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Saint Kitts and Nevis]    -3.4988      1.342     -2.606      0.011      -6.164      -0.834
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Slovenia]                 -1.7616      1.473     -1.196      0.235      -4.685       1.162
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Sudan]                    -4.7327      1.356     -3.491      0.001      -7.424      -2.041
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Suriname]                 -2.7971      1.419     -1.971      0.052      -5.615       0.021
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Uruguay]                  -2.5714      1.394     -1.844      0.068      -5.340       0.197
+Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN'):C(COUNTRY)[T.Uzbekistan]               -0.6215      1.331     -0.467      0.642      -3.264       2.021
+Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')                            -0.7394      0.184     -4.015      0.000      -1.105      -0.374
+==============================================================================
+Omnibus:                       38.018   Durbin-Watson:                   1.021
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              121.220
+Skew:                          -1.100   Prob(JB):                     4.76e-27
+Kurtosis:                       7.405   Cond. No.                     1.15e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.15e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.

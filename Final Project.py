@@ -211,3 +211,34 @@ country_comparison.to_csv("country_model_comparison.csv")
 
 with open("country_regression_results.txt", "w") as file:
     file.write(country_model.summary().as_text())
+    
+# Country Interaction Regression
+
+print("COUNTRY INTERACTION REGRESSION")
+
+formula_interaction = (
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') * C(COUNTRY) + "
+    "Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')"
+)
+
+interaction_model = sm.OLS.from_formula(
+    formula_interaction,
+    data=df
+).fit()
+
+print(interaction_model.summary())
+
+print("\nComparison: Country Model vs Interaction Model")
+
+interaction_comparison = sm.stats.anova_lm(
+    country_model,
+    interaction_model
+)
+
+print(interaction_comparison)
+
+interaction_comparison.to_csv("interaction_model_comparison.csv")
+
+with open("interaction_regression_results.txt", "w") as file:
+    file.write(interaction_model.summary().as_text())
