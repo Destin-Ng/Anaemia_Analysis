@@ -242,3 +242,90 @@ interaction_comparison.to_csv("interaction_model_comparison.csv")
 
 with open("interaction_regression_results.txt", "w") as file:
     file.write(interaction_model.summary().as_text())
+
+# Regression Assumption Tests
+
+from statsmodels.stats.diagnostic import het_breuschpagan
+
+print("REGRESSION ASSUMPTION TESTS")
+
+# Shapiro-Wilk Test: Normality of Residuals
+shapiro_test = stats.shapiro(interaction_model.resid)
+
+print("\nShapiro-Wilk Test")
+print("Test Statistic:", shapiro_test.statistic)
+print("P-value:", shapiro_test.pvalue)
+
+if shapiro_test.pvalue < 0.05:
+    print("Reject H0: Residuals are not normally distributed")
+else:
+    print("Fail to reject H0: No significant evidence against normality")
+
+
+# Breusch-Pagan Test: Constant Variance
+bp_test = het_breuschpagan(
+    interaction_model.resid,
+    interaction_model.model.exog
+)
+
+print("\nBreusch-Pagan Test")
+print("LM Statistic:", bp_test[0])
+print("P-value:", bp_test[1])
+
+if bp_test[1] < 0.05:
+    print("Reject H0: Evidence of unequal residual variance")
+else:
+    print("Fail to reject H0: No significant evidence of unequal residual variance")
+
+# Save Test Results
+assumption_results = pd.DataFrame({
+    "Test": ["Shapiro-Wilk", "Breusch-Pagan"],
+    "Statistic": [shapiro_test.statistic, bp_test[0]],
+    "P-value": [shapiro_test.pvalue, bp_test[1]]
+})
+
+assumption_results.to_csv("assumption_tests.csv", index=False)
+
+# Regression Assumption Tests
+
+from statsmodels.stats.diagnostic import het_breuschpagan
+
+print("REGRESSION ASSUMPTION TESTS")
+
+# Shapiro-Wilk Test: Normality of Residuals
+shapiro_test = stats.shapiro(interaction_model.resid)
+
+print("\nShapiro-Wilk Test")
+print("Test Statistic:", shapiro_test.statistic)
+print("P-value:", shapiro_test.pvalue)
+
+if shapiro_test.pvalue < 0.05:
+    print("Reject H0: Residuals are not normally distributed")
+else:
+    print("Fail to reject H0: No significant evidence against normality")
+
+
+# Breusch-Pagan Test: Constant Variance
+bp_test = het_breuschpagan(
+    interaction_model.resid,
+    interaction_model.model.exog
+)
+
+print("\nBreusch-Pagan Test")
+print("LM Statistic:", bp_test[0])
+print("P-value:", bp_test[1])
+
+if bp_test[1] < 0.05:
+    print("Reject H0: Evidence of unequal residual variance")
+else:
+    print("Fail to reject H0: No significant evidence of unequal residual variance")
+
+
+# Save Test Results
+assumption_results = pd.DataFrame({
+    "Test": ["Shapiro-Wilk", "Breusch-Pagan"],
+    "Statistic": [shapiro_test.statistic, bp_test[0]],
+    "P-value": [shapiro_test.pvalue, bp_test[1]]
+})
+
+assumption_results.to_csv("assumption_tests.csv", index=False)
