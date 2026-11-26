@@ -127,3 +127,50 @@ plt.title("Scale-Location Plot")
 plt.tight_layout()
 plt.savefig("scale_location_plot.png")
 plt.show()
+
+# Geographical Analysis by Country
+
+print("GEOGRAPHICAL ANALYSIS")
+
+country_analysis = df.groupby("COUNTRY")[
+    "PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS"
+].mean().reset_index()
+
+country_analysis = country_analysis.rename(columns={
+    "PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS":
+    "Average Child Anaemia Prevalence"
+})
+
+country_analysis = country_analysis.sort_values(
+    by="Average Child Anaemia Prevalence",
+    ascending=False
+)
+
+print("\n10 Countries with Highest Child Anaemia Prevalence:")
+print(country_analysis.head(10))
+
+print("\n10 Countries with Lowest Child Anaemia Prevalence:")
+print(country_analysis.tail(10))
+
+country_analysis.to_csv("country_analysis.csv", index=False)
+
+
+# Country Comparison Graph
+
+plt.figure(figsize=(12, 6))
+
+top_countries = country_analysis.head(10)
+
+plt.bar(
+    top_countries["COUNTRY"],
+    top_countries["Average Child Anaemia Prevalence"]
+)
+
+plt.xlabel("Country")
+plt.ylabel("Average Child Anaemia Prevalence (%)")
+plt.title("10 Countries with Highest Child Anaemia Prevalence")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+
+plt.savefig("country_comparison.png")
+plt.show()
