@@ -1,0 +1,26 @@
+                                             OLS Regression Results                                            
+===============================================================================================================
+Dep. Variable:     PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS   R-squared:                       0.919
+Model:                                                             OLS   Adj. R-squared:                  0.917
+Method:                                                  Least Squares   F-statistic:                     660.8
+Date:                                                 Thu, 26 Nov 2026   Prob (F-statistic):           1.77e-64
+Time:                                                         14:23:08   Log-Likelihood:                -367.39
+No. Observations:                                                  120   AIC:                             740.8
+Df Residuals:                                                      117   BIC:                             749.1
+Df Model:                                                            2                                         
+Covariance Type:                                             nonrobust                                         
+=====================================================================================================================
+                                                        coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------
+const                                                -9.7107      1.485     -6.538      0.000     -12.652      -6.769
+PREVALENCE OF ANEMIA IN PREGANT WOMEN                 0.7203      0.132      5.476      0.000       0.460       0.981
+PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE     0.7885      0.123      6.399      0.000       0.544       1.033
+==============================================================================
+Omnibus:                       12.509   Durbin-Watson:                   0.169
+Prob(Omnibus):                  0.002   Jarque-Bera (JB):               14.263
+Skew:                          -0.834   Prob(JB):                     0.000800
+Kurtosis:                       2.736   Cond. No.                         130.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

@@ -5,78 +5,125 @@ import matplotlib.pyplot as plt
 from scipy import stats
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-# Load dataset
+
+# Load Dataset
 DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\MATH 350\Final Project\Anaemia_Analysis\Anaemia Estimates\Cleaned Anemia Dataset.xlsx"
 
 df = pd.read_excel(DATA_FILE, sheet_name="Cleaned data")
 
-# Select the variables
+
+# Select Variables
 Y = df["PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS"]
+
 X = df[[
     "PREVALENCE OF ANEMIA IN PREGANT WOMEN",
     "PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"
 ]]
 
-# Descriptive statistics
-print("Descriptive Statistics")
-print(df[[Y.name] + list(X.columns)].describe())
 
-# Correlation
-print("\nCorrelation")
-print(df[[Y.name] + list(X.columns)].corr())
+# Descriptive Statistics
+print("DESCRIPTIVE STATISTICS")
+
+descriptive_stats = df[[Y.name] + list(X.columns)].describe()
+print(descriptive_stats)
+
+descriptive_stats.to_csv("descriptive_statistics.csv")
+
+
+# Correlation Analysis
+print("CORRELATION MATRIX")
+
+correlation = df[[Y.name] + list(X.columns)].corr()
+print(correlation)
+
+correlation.to_csv("correlation_matrix.csv")
+
 
 # Multiple Linear Regression
+print("REGRESSION RESULTS")
+
 X = sm.add_constant(X)
 model = sm.OLS(Y, X).fit()
 
-print("\nRegression Results")
 print(model.summary())
 
-# ANOVA
-print("\nANOVA")
-print(sm.stats.anova_lm(
-    sm.OLS.from_formula(
-        "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') + Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')",
-        data=df
-    ).fit(),
-    typ=2
-))
+with open("regression_results.txt", "w") as file:
+    file.write(model.summary().as_text())
 
-# Hypothesis Tests
-print("\nHypothesis Tests")
+
+# ANOVA
+print("ANOVA RESULTS")
+
+anova_model = sm.OLS.from_formula(
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "Q('PREVALENCE OF ANEMIA IN PREGANT WOMEN') + "
+    "Q('PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE')",
+    data=df
+).fit()
+
+anova_results = sm.stats.anova_lm(anova_model, typ=2)
+
+print(anova_results)
+
+anova_results.to_csv("anova_results.csv")
+
+
+# Hypothesis Testing
+print("HYPOTHESIS TESTING")
+
 print("Overall F-test p-value:", model.f_pvalue)
 
 for variable in model.params.index:
     if variable != "const":
         print(variable, "p-value:", model.pvalues[variable])
 
-# VIF
-print("\nVIF")
-for i in range(1, X.shape[1]):
-    print(X.columns[i], variance_inflation_factor(X.values, i))
-    
+
+# Variance Inflation Factor (VIF)
+print("VIF RESULTS")
+
+vif_results = pd.DataFrame({
+    "Variable": X.columns[1:],
+    "VIF": [
+        variance_inflation_factor(X.values, i)
+        for i in range(1, X.shape[1])
+    ]
+})
+
+print(vif_results)
+
+vif_results.to_csv("vif_results.csv")
+
+
 # Residual Plot
+plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, model.resid)
+plt.axhline(y=0, color="red", linestyle="--")
 plt.xlabel("Predicted Values")
 plt.ylabel("Residuals")
 plt.title("Residual Plot")
+plt.tight_layout()
+plt.savefig("residual_plot.png")
 plt.show()
 
-# Q-Q Plot (Normality of Residuals)
+
+# Q-Q Plot
 plt.figure(figsize=(6, 4))
 stats.probplot(model.resid, dist="norm", plot=plt)
 plt.title("Normal Q-Q Plot of Residuals")
 plt.tight_layout()
+plt.savefig("qq_plot.png")
 plt.show()
 
-# Scale-Location Plot (Variance across Fitted Values)
+
+# Scale-Location Plot
 standardized_resid = model.get_influence().resid_studentized_internal
 sqrt_abs_resid = np.sqrt(np.abs(standardized_resid))
 
 plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, sqrt_abs_resid, alpha=0.7)
 plt.xlabel("Predicted Values")
-plt.ylabel("√|Standardized Residuals|")
+plt.ylabel("Square Root of Absolute Standardized Residuals")
 plt.title("Scale-Location Plot")
 plt.tight_layout()
+plt.savefig("scale_location_plot.png")
 plt.show()
