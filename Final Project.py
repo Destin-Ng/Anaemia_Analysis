@@ -329,3 +329,38 @@ assumption_results = pd.DataFrame({
 })
 
 assumption_results.to_csv("assumption_tests.csv", index=False)
+
+# Diagnostic Plots for Interaction Model
+# Residual Plot
+plt.figure(figsize=(6, 4))
+plt.scatter(interaction_model.fittedvalues, interaction_model.resid)
+plt.axhline(y=0, color="red", linestyle="--")
+plt.xlabel("Predicted Values")
+plt.ylabel("Residuals")
+plt.title("Residual Plot - Interaction Model")
+plt.tight_layout()
+plt.savefig("residual_plot.png")
+plt.show()
+
+
+# Q-Q Plot
+plt.figure(figsize=(6, 4))
+stats.probplot(interaction_model.resid, dist="norm", plot=plt)
+plt.title("Q-Q Plot - Interaction Model")
+plt.tight_layout()
+plt.savefig("qq_plot.png")
+plt.show()
+
+
+# Scale-Location Plot
+standardized_resid = interaction_model.get_influence().resid_studentized_internal
+sqrt_abs_resid = np.sqrt(np.abs(standardized_resid))
+
+plt.figure(figsize=(6, 4))
+plt.scatter(interaction_model.fittedvalues, sqrt_abs_resid, alpha=0.7)
+plt.xlabel("Predicted Values")
+plt.ylabel("Square Root of Absolute Standardized Residuals")
+plt.title("Scale-Location Plot - Interaction Model")
+plt.tight_layout()
+plt.savefig("scale_location_plot.png")
+plt.show()
