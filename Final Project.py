@@ -5,12 +5,10 @@ import matplotlib.pyplot as plt
 from scipy import stats
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-
 # Load Dataset
 DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\MATH 350\Final Project\Anaemia_Analysis\Anaemia Estimates\Cleaned Anemia Dataset.xlsx"
 
 df = pd.read_excel(DATA_FILE, sheet_name="Cleaned data")
-
 
 # Select Variables
 Y = df["PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS"]
@@ -20,7 +18,6 @@ X = df[[
     "PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"
 ]]
 
-
 # Descriptive Statistics
 print("DESCRIPTIVE STATISTICS")
 
@@ -29,7 +26,6 @@ print(descriptive_stats)
 
 descriptive_stats.to_csv("descriptive_statistics.csv")
 
-
 # Correlation Analysis
 print("CORRELATION MATRIX")
 
@@ -37,7 +33,6 @@ correlation = df[[Y.name] + list(X.columns)].corr()
 print(correlation)
 
 correlation.to_csv("correlation_matrix.csv")
-
 
 # Multiple Linear Regression
 print("REGRESSION RESULTS")
@@ -49,7 +44,6 @@ print(model.summary())
 
 with open("regression_results.txt", "w") as file:
     file.write(model.summary().as_text())
-
 
 # ANOVA
 print("ANOVA RESULTS")
@@ -67,7 +61,6 @@ print(anova_results)
 
 anova_results.to_csv("anova_results.csv")
 
-
 # Hypothesis Testing
 print("HYPOTHESIS TESTING")
 
@@ -76,7 +69,6 @@ print("Overall F-test p-value:", model.f_pvalue)
 for variable in model.params.index:
     if variable != "const":
         print(variable, "p-value:", model.pvalues[variable])
-
 
 # Variance Inflation Factor (VIF)
 print("VIF RESULTS")
@@ -93,7 +85,6 @@ print(vif_results)
 
 vif_results.to_csv("vif_results.csv")
 
-
 # Residual Plot
 plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, model.resid)
@@ -105,7 +96,6 @@ plt.tight_layout()
 plt.savefig("residual_plot.png")
 plt.show()
 
-
 # Q-Q Plot
 plt.figure(figsize=(6, 4))
 stats.probplot(model.resid, dist="norm", plot=plt)
@@ -113,7 +103,6 @@ plt.title("Normal Q-Q Plot of Residuals")
 plt.tight_layout()
 plt.savefig("qq_plot.png")
 plt.show()
-
 
 # Scale-Location Plot
 standardized_resid = model.get_influence().resid_studentized_internal
@@ -153,7 +142,6 @@ print("\n10 Countries with Lowest Child Anaemia Prevalence:")
 print(country_analysis.tail(10))
 
 country_analysis.to_csv("country_analysis.csv", index=False)
-
 
 # Country Comparison Graph
 
@@ -261,7 +249,6 @@ if shapiro_test.pvalue < 0.05:
 else:
     print("Fail to reject H0: No significant evidence against normality")
 
-
 # Breusch-Pagan Test: Constant Variance
 bp_test = het_breuschpagan(
     interaction_model.resid,
@@ -304,7 +291,6 @@ if shapiro_test.pvalue < 0.05:
 else:
     print("Fail to reject H0: No significant evidence against normality")
 
-
 # Breusch-Pagan Test: Constant Variance
 bp_test = het_breuschpagan(
     interaction_model.resid,
@@ -319,7 +305,6 @@ if bp_test[1] < 0.05:
     print("Reject H0: Evidence of unequal residual variance")
 else:
     print("Fail to reject H0: No significant evidence of unequal residual variance")
-
 
 # Save Test Results
 assumption_results = pd.DataFrame({
@@ -342,7 +327,6 @@ plt.tight_layout()
 plt.savefig("residual_plot.png")
 plt.show()
 
-
 # Q-Q Plot
 plt.figure(figsize=(6, 4))
 stats.probplot(interaction_model.resid, dist="norm", plot=plt)
@@ -350,7 +334,6 @@ plt.title("Q-Q Plot - Interaction Model")
 plt.tight_layout()
 plt.savefig("qq_plot.png")
 plt.show()
-
 
 # Scale-Location Plot
 standardized_resid = interaction_model.get_influence().resid_studentized_internal
