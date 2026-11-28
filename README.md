@@ -1,2 +1,2 @@
-# Anaemia_Analysis
-We are intepreting prevalence of Anaemia between different continents
+# Anemia_Analysis
+We are interpreting prevalence of Anemia in children aged 6 to 59 months between different continents
