@@ -10,6 +10,20 @@ DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\M
 
 df = pd.read_excel(DATA_FILE, sheet_name="Cleaned data")
 
+# Centering Variables
+
+df["YEAR_centered"] = df["YEAR"] - df["YEAR"].mean()
+
+df["PREGNANT_centered"] = (
+    df["PREVALENCE OF ANEMIA IN PREGANT WOMEN"]
+    - df["PREVALENCE OF ANEMIA IN PREGANT WOMEN"].mean()
+)
+
+df["WOMEN_centered"] = (
+    df["PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"]
+    - df["PREVALENCE OF ANEMIA IN WOMEN OF REPRODUCTIVE AGE"].mean()
+)
+
 # Select Variables
 Y = df["PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS"]
 
