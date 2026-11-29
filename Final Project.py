@@ -112,6 +112,32 @@ print(full_model.summary())
 with open("full_regression_results.txt", "w") as file:
     file.write(full_model.summary().as_text())
     
+# Reduced Regression Models
+print("REDUCED REGRESSION MODELS")
+
+reduced_model_2 = sm.OLS.from_formula(
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "YEAR_centered + WOMEN_centered + C(COUNTRY)",
+    data=df
+).fit()
+
+reduced_model_3 = sm.OLS.from_formula(
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "YEAR_centered + PREGNANT_centered + C(COUNTRY)",
+    data=df
+).fit()
+
+print("\nReduced Model 2:")
+print(reduced_model_2.summary())
+
+print("\nReduced Model 3:")
+print(reduced_model_3.summary())
+
+print("\nAdjusted R-squared comparison:")
+print("Full Model:", full_model.rsquared_adj)
+print("Reduced Model 2:", reduced_model_2.rsquared_adj)
+print("Reduced Model 3:", reduced_model_3.rsquared_adj)
+
 # Residual Plot
 plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, model.resid)
