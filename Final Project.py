@@ -138,6 +138,15 @@ print("Full Model:", full_model.rsquared_adj)
 print("Reduced Model 2:", reduced_model_2.rsquared_adj)
 print("Reduced Model 3:", reduced_model_3.rsquared_adj)
 
+# General Linear Tests
+print("MODEL COMPARISON")
+
+print("\nFull Model vs Reduced Model 2:")
+print(sm.stats.anova_lm(reduced_model_2, full_model))
+
+print("\nFull Model vs Reduced Model 3:")
+print(sm.stats.anova_lm(reduced_model_3, full_model))
+
 # Residual Plot
 plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, model.resid)
