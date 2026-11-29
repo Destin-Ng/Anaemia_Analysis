@@ -11,7 +11,6 @@ DATA_FILE = r"C:\Users\User\Documents\Personal\BridgeWater Uni\Class\Fall 2026\M
 df = pd.read_excel(DATA_FILE, sheet_name="Cleaned data")
 
 # Centering Variables
-
 df["YEAR_centered"] = df["YEAR"] - df["YEAR"].mean()
 
 df["PREGNANT_centered"] = (
@@ -99,6 +98,20 @@ print(vif_results)
 
 vif_results.to_csv("vif_results.csv")
 
+# Full Regression Model
+print("REGRESSION MODEL")
+
+full_model = sm.OLS.from_formula(
+    "Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS') ~ "
+    "YEAR_centered + PREGNANT_centered + WOMEN_centered + C(COUNTRY)",
+    data=df
+).fit()
+
+print(full_model.summary())
+
+with open("full_regression_results.txt", "w") as file:
+    file.write(full_model.summary().as_text())
+    
 # Residual Plot
 plt.figure(figsize=(6, 4))
 plt.scatter(model.fittedvalues, model.resid)
