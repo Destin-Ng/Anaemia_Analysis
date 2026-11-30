@@ -3,8 +3,8 @@
 Dep. Variable:     PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS   R-squared:                       0.919
 Model:                                                             OLS   Adj. R-squared:                  0.917
 Method:                                                  Least Squares   F-statistic:                     660.8
-Date:                                                 Thu, 26 Nov 2026   Prob (F-statistic):           1.77e-64
-Time:                                                         16:57:42   Log-Likelihood:                -367.39
+Date:                                                 Sun, 29 Nov 2026   Prob (F-statistic):           1.77e-64
+Time:                                                         19:36:04   Log-Likelihood:                -367.39
 No. Observations:                                                  120   AIC:                             740.8
 Df Residuals:                                                      117   BIC:                             749.1
 Df Model:                                                            2                                         

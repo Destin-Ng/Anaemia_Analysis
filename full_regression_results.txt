@@ -1,0 +1,40 @@
+                                               OLS Regression Results                                               
+====================================================================================================================
+Dep. Variable:     Q('PREVALENCE OF CHILDREN WITH ANEMIA AGED 6-59 MONTHS')   R-squared:                       0.999
+Model:                                                                  OLS   Adj. R-squared:                  0.999
+Method:                                                       Least Squares   F-statistic:                 1.029e+04
+Date:                                                      Sun, 29 Nov 2026   Prob (F-statistic):          7.80e-158
+Time:                                                              19:36:04   Log-Likelihood:                -84.439
+No. Observations:                                                       120   AIC:                             198.9
+Df Residuals:                                                           105   BIC:                             240.7
+Df Model:                                                                14                                         
+Covariance Type:                                                  nonrobust                                         
+=======================================================================================================
+                                          coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------------
+Intercept                              36.1972      1.561     23.188      0.000      33.102      39.293
+C(COUNTRY)[T.Greece]                   -1.0351      0.473     -2.186      0.031      -1.974      -0.096
+C(COUNTRY)[T.Kuwait]                   -8.1349      0.486    -16.734      0.000      -9.099      -7.171
+C(COUNTRY)[T.Mali]                    -14.9558      5.257     -2.845      0.005     -25.379      -4.533
+C(COUNTRY)[T.Micronesia]               -4.8753      2.948     -1.654      0.101     -10.721       0.970
+C(COUNTRY)[T.Palau]                    -9.6790      2.400     -4.033      0.000     -14.438      -4.920
+C(COUNTRY)[T.Saint Kitts and Nevis]     5.2345      0.256     20.477      0.000       4.728       5.741
+C(COUNTRY)[T.Slovenia]                 -7.8047      0.458    -17.046      0.000      -8.713      -6.897
+C(COUNTRY)[T.Sudan]                    -2.8351      2.385     -1.189      0.237      -7.564       1.894
+C(COUNTRY)[T.Suriname]                  0.4330      0.779      0.556      0.580      -1.112       1.978
+C(COUNTRY)[T.Uruguay]                   1.3349      1.592      0.838      0.404      -1.822       4.492
+C(COUNTRY)[T.Uzbekistan]              -19.3095      2.717     -7.108      0.000     -24.696     -13.923
+YEAR_centered                          -0.1785      0.021     -8.577      0.000      -0.220      -0.137
+PREGNANT_centered                       1.1803      0.222      5.318      0.000       0.740       1.620
+WOMEN_centered                          0.7324      0.116      6.310      0.000       0.502       0.963
+==============================================================================
+Omnibus:                        5.144   Durbin-Watson:                   0.506
+Prob(Omnibus):                  0.076   Jarque-Bera (JB):                5.028
+Skew:                          -0.501   Prob(JB):                       0.0809
+Kurtosis:                       2.976   Cond. No.                     2.63e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 2.63e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
