@@ -38,12 +38,11 @@ pairs(Y~X1_centered+X2_centered+X3_centered+X4, data = Cleaned_Anemia_Dataset_MA
 summary(anemia_mod)
 
 # Running Diagnostics:
-
+anemia_residuals<-anemia_mod$residuals
 qqnorm(anemia_residuals, main="Normal Probability Plot of Residuals for Anemia Model", xlab="Theoretical Normal Quantiles", ylab="Sample Residuals")
 qqline(anemia_residuals)
 print("While the Q-Q plot suggests that normal distriubtion can be assumed for the residuals, plotting residuals vs. fitted values is 
       the next step in checking assumptions for our linear model")
-anemia_residuals<-anemia_mod$residuals
 anemia_fitted<-anemia_mod$fitted.values
 plot(anemia_residuals~anemia_fitted, data=Cleaned_Anemia_Dataset_MATH350, main= 
        "Anemia Fitted Values vs. Anemia Resdiuals")
